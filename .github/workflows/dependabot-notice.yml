@@ -19,6 +19,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           # A PAT lets the pushed commit re-trigger CI (GITHUB_TOKEN pushes do not)
+          allow-unsafe-pr-checkout: true  # LAB VARIANT ONLY - not in azqr
           token: ${{ secrets.NOTICE_PUSH_TOKEN || secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
